@@ -1,8 +1,10 @@
-# DeepWeeds: do weed classifiers work on a new day?
+# Beyond Random Splits: Day-Held-Out Evaluation and Background Reliance of CNNs and DINOv2 for Weed Species Classification
 
-CVPR course project. Weed classifiers often report about 95% accuracy on the DeepWeeds photos, but many test photos were taken within seconds of a training photo. This project tests four image models on photo **days they have never seen**, and checks how much they rely on the background.
+CVPR course project on the DeepWeeds dataset. **[Read the full report (PDF)](report/DeepWeeds_final_report.pdf)**
 
-**Main result:** macro-F1 falls from 89–97% on a random split to 51–63% on new days, for all four models.
+Weed classifiers often report about 95% accuracy on the DeepWeeds photos, but many test photos were taken within seconds of a training photo. This project tests four image models on photo **days they have never seen**, and checks how much they rely on the background.
+
+**Main result:** macro-F1 falls from 89–97% on a random split to 51–63% on new days, a drop of 34–38 points in every model.
 
 ![Drop on new days, by model and by class](results/E1_E2_where_the_drop_comes_from.png)
 
@@ -78,6 +80,8 @@ Macro-F1 (%) on 21 photo days that E2 never tested.
 | EfficientNet-B0 | 48.5 | 48.0 | −0.4 [−2.0, 1.6] |
 | Average | 58.5 | 59.3 | 0.7 [−0.9, 2.5] |
 
+A simple check that sees only brightness, colour and contrast reaches 42–44% balanced accuracy on random splits, but only 22–27% on new days ([table](results/E5_colour_only_check.csv)). So colour is a clue that stops working on new days.
+
 ![Gain from the light recipe](results/E5_light_recipe.png)
 
 ### E6: course methods and weed detection
@@ -102,12 +106,14 @@ Two detectors were trained on 133 photos with weed boxes and tested on 57. Both 
 - The dataset has only 60 photo days. In E2, Parkinsonia and Parthenium have one test day each, the same day in all three repeats, so the intervals are wide.
 - The E3 and E4 results rest on 104 photos from 6 days and 7 species. Snake weed has none.
 - In E3, leaves left outside the boxes could also help the models. With wider covers the scores fall but stay above chance on average for three models, and the intervals still reach below chance.
+- E6 is small: 100 training photos per class, and detectors trained once on 133 photos.
 - All photos come from one dataset, so this does not show how the models do in other places or with other cameras.
 
 ## What is in this repository
 
 | Folder | Contents |
 |---|---|
+| [`report/`](report) | The final report |
 | [`notebooks/`](notebooks) | The experiments, and a demo that names the weed in a photo you upload |
 | [`results/`](results) | Tables, figures, and every model's saved predictions |
 | [`source/`](source) | Scripts that compute the intervals and figures, and scripts that build the notebooks |
@@ -128,7 +134,7 @@ python source/e4_intervals.py
 python source/e5_intervals.py
 ```
 
-The tables and figures go to `results/recomputed/`. `e1_e2_intervals.py` downloads the dataset's small label file, so it needs internet.
+The tables and figures go to `results/recomputed/`. The E6 tables come from its two notebooks, which are saved here with their outputs. `e1_e2_intervals.py` downloads the dataset's small label file, so it needs internet.
 
 ### Train the models again (Google Colab)
 
