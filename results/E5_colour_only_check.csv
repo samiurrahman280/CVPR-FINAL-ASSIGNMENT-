@@ -1,0 +1,5 @@
+split,random_split_balanced_accuracy,new_day_balanced_accuracy
+E2 split 1,44.2,22.2
+E2 split 2,43.7,21.6
+E2 split 3,43.9,26.6
+21 fresh days,42.2,25.1
