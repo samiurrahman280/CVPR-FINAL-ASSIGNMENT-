@@ -1,0 +1,8 @@
+run,first_epoch_loss,last_loss,train,val,new_day
+"Base: scaled, batch 32, AdamW",2.17,0.01,100.0,27.41,20.74
+No scaling (pixels 0 to 255),200.72,2.2,11.15,10.99,11.19
+Batch 256,2.07,0.02,100.0,27.16,20.81
+SGD,2.1,0.6,96.26,29.26,21.85
+SGD with momentum,2.02,0.01,100.0,27.65,22.07
+RMSprop,3.88,0.0,100.0,27.53,20.15
+Adagrad,2.0,0.39,99.11,28.02,21.04

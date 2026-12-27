@@ -1,0 +1,5 @@
+network,loss_after_3_epochs,val
+"No batch norm, rate 0.001",1.82,40.56
+"Batch norm, rate 0.001",1.48,41.48
+"No batch norm, rate 0.01",2.19,14.07
+"Batch norm, rate 0.01",1.89,32.41

@@ -80,6 +80,23 @@ Macro-F1 (%) on 21 photo days that E2 never tested.
 
 ![Gain from the light recipe](results/E5_light_recipe.png)
 
+### E6: course methods and weed detection
+
+Small teaching experiments on 100 training photos per class, from a single neuron to an object detector. Accuracy (%), guessing gives 11.1%.
+
+| Model | Known days | New days |
+|---|---|---|
+| Small CNN from scratch | 54.0 | 23.1 |
+| VGG16, frozen | 71.1 | 43.0 |
+| ResNet-50, frozen | 77.0 | 44.7 |
+| ResNet-50, last stage fine-tuned (one seed) | 80.4 | 47.6 |
+
+Tools against overfitting raised the small CNN's known-day score from 37.3% to 52.1%, but its new-day score stayed at 22–26%.
+
+Two detectors were trained on 133 photos with weed boxes and tested on 57. Both are weak: on held-out days, AP at IoU 0.5 is 20% for Faster R-CNN and 35% for YOLO11n. YOLO11n started from detection weights and Faster R-CNN did not, so this does not compare the two designs.
+
+![Detections on held-out days](results/e6/e6_detection_examples.jpg)
+
 ## Limits
 
 - The dataset has only 60 photo days. In E2, Parkinsonia and Parthenium have one test day each, the same day in all three repeats, so the intervals are wide.
@@ -125,6 +142,8 @@ The tables and figures go to `results/recomputed/`. `e1_e2_intervals.py` downloa
 | 2 | `DeepWeeds_E3_background.ipynb` | The 24 models, and `results/boxes_checked.csv` renamed to `boxes.csv` |
 | 3 | `DeepWeeds_E4_gradcam.ipynb` | The same as E3 |
 | 4 | `DeepWeeds_E5_light.ipynb` | Nothing. Trains 24 more models |
+| 5 | `DeepWeeds_E6a_networks.ipynb` | Nothing. A GPU is optional |
+| 6 | `DeepWeeds_E6b_detection.ipynb` | `results/boxes_checked.csv`, copied to your `deepweeds_results` folder. A GPU is optional |
 | Any time after 1 | `DeepWeeds_demo.ipynb` | The models from E1 and E2. Its text is in Bangla. No GPU needed |
 
 The first notebook prints a quick H2 verdict from plain averages. Use the table above instead, which takes the uncertainty into account.
