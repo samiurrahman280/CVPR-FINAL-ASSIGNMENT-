@@ -137,6 +137,3 @@ The photos are from **DeepWeeds**: 17,509 photos of 8 weed species, plus photos 
 
 The box tool contains 240 of these photos. The example figures show some of them with boxes, heatmaps or colour changes added.
 
-## Use of AI
-
-Claude (Anthropic) helped write the code and this README, and drafted the weed boxes. The author ran the experiments and checked all 240 box photos, changing 6 of them.
