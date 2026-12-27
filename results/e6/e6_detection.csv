@@ -1,0 +1,5 @@
+split,detector,precision,recall,AP50,AP50_95,ms_per_photo,train_minutes
+mixed days,Faster R-CNN,0.312,0.358,0.273,0.101,109.351,6.156
+mixed days,YOLO11n,0.765,0.172,0.328,0.142,12.367,6.018
+new days,Faster R-CNN,0.296,0.264,0.203,0.067,73.941,3.598
+new days,YOLO11n,0.774,0.151,0.346,0.128,13.216,1.191

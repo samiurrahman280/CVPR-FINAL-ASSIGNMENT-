@@ -1,0 +1,7 @@
+split,method,mean_iou,share_iou_50
+mixed days,Average training box,0.602,0.807
+mixed days,"ResNet-50 regression, MSE",0.547,0.626
+mixed days,"ResNet-50 regression, Smooth L1",0.597,0.719
+new days,Average training box,0.584,0.789
+new days,"ResNet-50 regression, MSE",0.603,0.731
+new days,"ResNet-50 regression, Smooth L1",0.588,0.696
