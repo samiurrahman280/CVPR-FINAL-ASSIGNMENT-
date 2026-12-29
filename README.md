@@ -1,6 +1,6 @@
 # Beyond Random Splits: Day-Held-Out Evaluation and Background Reliance of CNNs and DINOv2 for Weed Species Classification
 
-CVPR course project on the DeepWeeds dataset. **[Read the full report (PDF)](report/DeepWeeds_final_report.pdf)**
+CVPR course project on the DeepWeeds dataset. **[Read the project report (PDF, 6 pages)](report/DeepWeeds_project_report.pdf)** or the [longer version (16 pages)](report/DeepWeeds_final_report.pdf).
 
 Weed classifiers often report about 95% accuracy on the DeepWeeds photos, but many test photos were taken within seconds of a training photo. This project tests four image models on photo **days they have never seen**, and checks how much they rely on the background.
 
@@ -113,7 +113,7 @@ Two detectors were trained on 133 photos with weed boxes and tested on 57. Both 
 
 | Folder | Contents |
 |---|---|
-| [`report/`](report) | The final report |
+| [`report/`](report) | The project report and a longer version |
 | [`notebooks/`](notebooks) | The experiments, and a demo that names the weed in a photo you upload |
 | [`results/`](results) | Tables, figures, and every model's saved predictions |
 | [`source/`](source) | Scripts that compute the intervals and figures, and scripts that build the notebooks |
